@@ -12,6 +12,7 @@ Phase 1 bootstrap:
 - Spring Boot application scaffold
 - API versioning base path (`/api/v1`)
 - Health endpoint: `GET /api/v1/health`
+- Job description analysis contract endpoint: `POST /api/v1/job-descriptions/analyze`
 
 ## Prerequisites
 1. Install JDK 21.
@@ -22,3 +23,9 @@ Phase 1 bootstrap:
 mvn spring-boot:run
 ```
 
+## Sample Request
+```json
+{
+  "jobDescriptionText": "We are looking for a Java backend engineer with 3+ years of experience in Spring Boot, REST API design, and testing practices across distributed systems."
+}
+```
