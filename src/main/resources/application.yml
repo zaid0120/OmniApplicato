@@ -1,7 +1,26 @@
 spring:
   application:
     name: omniapplicato
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/omniapplicato}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
 
 server:
   port: 8080
 
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-this-to-a-long-random-secret-before-production}
+    access-token-expiration-minutes: ${JWT_ACCESS_TOKEN_EXPIRATION_MINUTES:60}
